@@ -217,7 +217,7 @@ def show_rows(table, rows):
                     lambda v: "已到场" if int(v or 0) else "未到场"
                 )
         df = df.rename(columns={c["name"]: c["label"] for c in meta["columns"]})
-    st.dataframe(df, use_container_width=True, hide_index=True)
+    st.dataframe(df, width="stretch", hide_index=True)
 
 
 def render_fields(table, prefix, defaults=None, include_pk=True):
@@ -398,7 +398,7 @@ with tab_sql:
         try:
             result = run_select(sql)
             if result:
-                st.dataframe(pd.DataFrame(result), use_container_width=True, hide_index=True)
+                st.dataframe(pd.DataFrame(result), width="stretch", hide_index=True)
             else:
                 st.info("查询结果为空")
         except Exception as exc:
